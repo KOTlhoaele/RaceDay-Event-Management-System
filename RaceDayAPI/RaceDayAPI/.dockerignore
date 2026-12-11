@@ -1,0 +1,8 @@
+﻿# .dockerignore
+bin/
+obj/
+.vs/
+.git/
+.gitignore
+Dockerfile
+.dockerignore

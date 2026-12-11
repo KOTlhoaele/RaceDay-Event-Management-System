@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="RaceDay.Web/RaceDay.Web.csproj" Id="40292732-1ee4-4233-8cde-ba9dc9d82db7" />
+  <Project Path="RaceDayAPI.Tests/RaceDayAPI.Tests.csproj" />
+  <Project Path="RaceDayAPI/RaceDayAPI.csproj" />
+</Solution>

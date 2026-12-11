@@ -1,0 +1,122 @@
+﻿@model RaceDay.Web.Models.EventModel
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+<!--This link is to connect to the Google Fonts & Global RaceDay Styles-->
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    .auth-card {
+        background-color: rgba(17, 24, 39, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+        color: #ffffff;
+    }
+
+    .auth-title {
+        font-family: 'Russo One', sans-serif;
+        letter-spacing: 1px;
+        color: #ffffff;
+        text-transform: uppercase;
+    }
+
+        .auth-title span {
+            color: #ff3333;
+        }
+
+    .form-control, .form-select {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #ff3333;
+            color: white;
+            box-shadow: 0 0 10px rgba(204, 0, 0, 0.3);
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #f1f1f1;
+    }
+
+    .btn-auth-primary {
+        background-color: #cc0000;
+        border: none;
+        font-weight: 600;
+        transition: background-color 0.2s;
+    }
+
+        .btn-auth-primary:hover {
+            background-color: #990000;
+        }
+</style>
+
+<div class="row justify-content-center align-items-center my-4">
+    <div class="col-md-7">
+        <div class="auth-card p-4 p-md-5">
+            <h2 class="text-center auth-title mb-4">Create New <span>Event</span></h2>
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Name">Event Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. Pretoria Spring Marathon" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Description">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="3" placeholder="Provide event details"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="EventDate" class="form-label">Event Date & Time</label>
+                    <input asp-for="EventDate" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="EventDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Location">Location</label>
+                    <input asp-for="Location" class="form-control" placeholder="e.g. Pretoria" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Distance">Distance (km)</label>
+                    <input asp-for="Distance" type="number" step="0.1" class="form-control" placeholder="e.g. 21.1" />
+                    <span asp-validation-for="Distance" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="EventType">Event Type</label>
+                    <select asp-for="EventType" class="form-select">
+                        <option value="" style="color: black;">-- Select Event Type --</option>
+                        <option value="Running" style="color: black;">Running</option>
+                        <option value="Swimming" style="color: black;">Swimming</option>
+                        <option value="Walking" style="color: black;">Walking</option>
+                        <option value="Cycling" style="color: black;">Cycling</option>
+                        <option value="Trail Run" style="color: black;">Trail Run</option>
+                        <option value="Marathon" style="color: black;">Marathon</option>
+                    </select>
+                    <span asp-validation-for="EventType" class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" asp-for="BannerImage">Event Banner Image</label>
+                    <input asp-for="BannerImage" type="file" class="form-control" />
+                    <span asp-validation-for="BannerImage" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-auth-primary text-white w-100 py-2">Create Event</button>
+            </form>
+        </div>
+    </div>
+</div>

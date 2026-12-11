@@ -1,0 +1,235 @@
+﻿@model IEnumerable<RaceDay.Web.Models.EventModel>
+
+@{
+    ViewData["Title"] = "Home Page";
+    var userEmail = Context.Session.GetString("UserEmail");
+    var userRole = Context.Session.GetString("UserRole");
+}
+<!--This link is to connect to the Google Fonts & Global RaceDay Styles-->
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    .hero-section {
+        position: relative;
+        background: url('/images/RacedayBackgroud.jpg') no-repeat center center;
+        background-size: cover;
+        width: 100vw;
+        min-height: 80vh;
+        margin-left: calc(-50vw + 50%);
+        margin-right: calc(-50vw + 50%);
+        margin-top: -24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 25, 47, 0.75);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 2rem;
+        max-width: 800px;
+    }
+
+    .hero-title {
+        font-family: 'Russo One', sans-serif;
+        font-size: 4.5rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff;
+    }
+
+        .hero-title span {
+            color: #ff3333;
+        }
+
+    .hero-subtitle {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.25rem;
+        color: #f1f1f1;
+        margin-bottom: 2.5rem;
+    }
+
+    .hero-btn-group {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .btn-red {
+        background-color: #cc0000;
+        border: 2px solid #cc0000;
+        color: white;
+        padding: 0.8rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-red:hover {
+            background-color: #990000;
+            color: white;
+        }
+
+    .btn-black {
+        background-color: #111111;
+        border: 2px solid #ffffff;
+        color: white;
+        padding: 0.8rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-black:hover {
+            background-color: #222222;
+            color: white;
+        }
+
+    .card-dark {
+        background-color: rgba(17, 24, 39, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        color: white;
+    }
+</style>
+
+@if (string.IsNullOrEmpty(userEmail))
+{
+    <!-- Guest view -->
+    <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Race<span>Day</span></h1>
+            <p class="hero-subtitle">Your ultimate destination for local marathons, trail challenges, and epic sporting events.</p>
+            <div class="hero-btn-group">
+                <a class="btn-red" asp-controller="Account" asp-action="Login">Login</a>
+                <a class="btn-black" asp-controller="Account" asp-action="Register">Register</a>
+            </div>
+        </div>
+    </div>
+}
+else if (userRole == "Organiser")
+{
+    <!-- Organiser dashboard -->
+    <div class="container mt-4">
+        <h2 class="mb-4 text-white">Organiser Dashboard</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card-dark p-4 text-center">
+                    <h5>Total Events Created</h5>
+                    <p class="display-6 fw-bold text-danger mb-0">@ViewBag.TotalEvents</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-dark p-4 text-center">
+                    <h5>Total Enrollments</h5>
+                    <p class="display-6 fw-bold text-danger mb-0">@ViewBag.TotalEnrolments</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-dark p-4 text-center">
+                    <h5>Quick Actions</h5>
+                    <a asp-controller="Event" asp-action="Create" class="btn btn-danger w-100 mt-2">Create New Event</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Participant view -->
+    <div class="container mt-4 text-white">
+        <h2 class="mb-4 text-white">Upcoming Events</h2>
+
+        <form method="get" class="row g-2 mb-4">
+            <div class="col-md-5">
+                <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control" placeholder="Search by event name or location">
+            </div>
+            <div class="col-md-4">
+                <select name="eventType" class="form-select">
+                    <option value="">All Event Types</option>
+                    <option value="Running" selected="@(ViewBag.EventType == "Running")">Running</option>
+                    <option value="Swimming" selected="@(ViewBag.EventType == "Swimming")">Swimming</option>
+                    <option value="Walking" selected="@(ViewBag.EventType == "Walking")">Walking</option>
+                    <option value="Cycling" selected="@(ViewBag.EventType == "Cycling")">Cycling</option>
+                    <option value="Trail Run" selected="@(ViewBag.EventType == "Trail Run")">Trail Run</option>
+                    <option value="Marathon" selected="@(ViewBag.EventType == "Marathon")">Marathon</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-danger w-100">Filter</button>
+            </div>
+        </form>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 p-2" style="background-color: #111827; border: 1px solid rgba(255, 255, 255, 0.1);">
+
+                            <!-- Event Banner Image -->
+                            @if (!string.IsNullOrEmpty(item.BannerImageUrl))
+                            {
+                                var apiBaseUrl = "https://localhost:44352"; 
+                                var relativePath = item.BannerImageUrl.TrimStart('/');
+                                var imagePath = relativePath.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                                                ? relativePath
+                                                : $"{apiBaseUrl}/{relativePath}";
+
+                                <img src="@imagePath" class="card-img-top" alt="Event Banner" style="height: 200px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <!-- Optional fallback image if no banner is uploaded -->
+                                <img src="/images/default-banner.jpg" class="card-img-top" alt="Default Banner" style="height: 200px; object-fit: cover;" />
+                            }
+
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-white">@item.Name</h5>
+                                <h6 class="card-subtitle mb-2 text-white-50">@item.Location - @item.EventDate.ToString("yyyy-MM-dd")</h6>
+                                <p class="card-text text-white">@item.Description</p>
+
+                                <div class="mt-auto">
+                                    <span class="text-white">@item.EventType</span>
+                                    <div>
+                                        <a asp-controller="Participant" asp-action="Details" asp-route-id="@item.EventId" class="btn btn-danger btn-sm w-100">View Details & Enrol</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-white">No upcoming events found. Stay tuned for new announcements</p>
+        }
+    </div>
+}
+<!-- Reference List:
+
+W3Schools. (n.d.). CSS Colors.
+[Online].Available at: https://www.w3schools.com/cssref/css_colors.php [Accessed 01 November 2026]
+
+TutorialsTeacher. (n.d.). Bundling and Minification in ASP.NET MVC (StyleBundle).
+[Online].Available at: https://www.tutorialsteacher.com/mvc/stylebundle-mvc [Accessed 01 November 2026]
+
+TutorialPedia. (n.d.). ASP.NET MVC Apply CSS Only to One HTML.
+[Online].Available at: https://www.tutorialpedia.org/blog/asp-net-mvc-apply-css-only-to-one-html/ [Accessed 01 November 2026]-->
+
+

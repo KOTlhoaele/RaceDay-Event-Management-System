@@ -1,0 +1,32 @@
+﻿@model IEnumerable<RaceDay.Web.Models.EnrolmentModel>
+
+@{
+    ViewData["Title"] = "My Enrollments";
+}
+
+<div class="container py-5 text-white">
+    <h2 class="mb-4">My Enrollments</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var enrolment in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white border-secondary p-3">
+                        <h5 class="card-title">@enrolment.EventName</h5>
+                        <p class="card-text text-white-50">Date: @enrolment.EventDate.ToString("yyyy-MM-dd HH:mm")</p>
+                        <p class="card-text">Category: @enrolment.CategoryName</p>
+                        <p class="card-text">Price: R@(enrolment.Price.ToString("F2"))</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info bg-dark text-white border-secondary">
+            You have not enrolled in any events yet. <a asp-action="Browse" class="alert-link text-danger">Browse events</a> to get started!
+        </div>
+    }
+</div>

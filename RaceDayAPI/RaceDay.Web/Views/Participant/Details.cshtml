@@ -1,0 +1,110 @@
+﻿@model RaceDay.Web.Models.EventModel
+
+@{
+    ViewData["Title"] = "Event Details";
+    var categories = ViewBag.Categories as List<RaceDay.Web.Models.CategoryViewModel> ?? new List<RaceDay.Web.Models.CategoryViewModel>();
+}
+
+<div class="container mt-4 text-white">
+    <div class="card card-dark p-4 shadow-lg" style="background-color: rgba(17, 24, 39, 0.95); border: 1px solid rgba(255, 255, 255, 0.1);">
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger mb-4">@TempData["ErrorMessage"]</div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success mb-4">@TempData["SuccessMessage"]</div>
+        }
+
+        <!--This is for the event header -->
+        <h2 class="text-white fw-bold mb-3">@Model.Name</h2>
+
+        <h5 class="text-white-50 mb-4">
+            @Model.Location &bull; @Model.EventDate.ToString("yyyy-MM-dd HH:mm")
+        </h5>
+
+        <!--This is for the event banner image -->
+        @if (!string.IsNullOrEmpty(Model.BannerImageUrl))
+        {
+            var apiBaseUrl = "https://localhost:44352";
+            var relativePath = Model.BannerImageUrl.TrimStart('/');
+            var imagePath = relativePath.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                            ? relativePath
+                            : $"{apiBaseUrl}/{relativePath}";
+
+            <div class="mb-4">
+                <img src="@imagePath" class="img-fluid rounded w-100 shadow" alt="Event Banner" style="max-height: 350px; object-fit: cover;" />
+            </div>
+        }
+
+        <div class="mb-4">
+            <h4 class="text-white">About this Event</h4>
+            <p class="text-white fs-5">@Model.Description</p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <p class="text-white fs-6"><strong>Event Type:</strong> @Model.EventType</p>
+            </div>
+            <div class="col-md-6">
+                <p class="text-white fs-6">
+                    <strong>Distance:</strong>
+                    @if (categories.Any())
+                    {
+                        var minDist = categories.Min(c => c.DistanceKm);
+                        var maxDist = categories.Max(c => c.DistanceKm);
+                        @(minDist == maxDist ? $"{maxDist} km" : $"{minDist} - {maxDist} km")
+                    }
+                    else
+                    {
+                        <span>@Model.Distance km</span>
+                    }
+                </p>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4" />
+
+        <!--This is for the enrollment form-->
+        <div class="mb-4">
+            <h4 class="text-white mb-3">Enrol in this Event</h4>
+
+            @if (categories.Any())
+            {
+                <form asp-controller="Participant" asp-action="Enrol" method="post" class="row g-3 align-items-end">
+                    <input type="hidden" name="eventId" value="@Model.EventId" />
+
+                    <div class="col-md-8">
+                        <label class="form-label text-white-50">Select Category</label>
+
+                        <select name="categoryId" class="form-select bg-dark text-white border-secondary" required>
+                            <option value="">-- Choose a Category --</option>
+
+                            @foreach (var category in categories)
+                            {
+                                <option value="@category.Id">
+                                    @category.Name (@(category.DistanceKm) km) - R@(category.Price.ToString("F2"))
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-danger w-100 py-2 fw-bold">Enrol Now</button>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-warning text-dark mb-0">
+                    No categories have been added for this event yet. Enrolment is currently unavailable.
+                </div>
+            }
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <a asp-action="Browse" class="btn btn-outline-light">Back to Browse</a>
+        </div>
+    </div>
+</div>

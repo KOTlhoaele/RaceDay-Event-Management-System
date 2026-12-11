@@ -1,0 +1,49 @@
+﻿@model RaceDay.Web.Models.ParticipantProfileViewModel
+
+@{
+    ViewData["Title"] = "Participant Profile";
+}
+
+<div class="container py-5 text-white" style="max-width: 600px;">
+    <h2 class="mb-4">My Profile</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success bg-success text-white border-0 mb-4">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger bg-danger text-white border-0 mb-4">@TempData["ErrorMessage"]</div>
+    }
+
+    <form asp-action="Profile" method="post" enctype="multipart/form-data" class="card bg-dark text-white border-secondary p-4 shadow">
+
+        @if (!string.IsNullOrEmpty(Model.ProfilePictureUrl))
+        {
+            <div class="text-center mb-3">
+                <img src="@Model.ProfilePictureUrl" alt="Profile Picture" class="rounded-circle border border-secondary" style="width: 100px; height: 100px; object-fit: cover;" />
+            </div>
+        }
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label text-white-50">Email Address</label>
+            <input asp-for="Email" class="form-control bg-dark text-white border-secondary" readonly />
+            <small class="text-muted">Email cannot be changed.</small>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label text-white-50">Full Name</label>
+            <input asp-for="Name" class="form-control bg-dark text-white border-secondary" required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ProfilePicture" class="form-label text-white-50">Upload Profile Picture</label>
+            <input asp-for="ProfilePicture" type="file" class="form-control bg-dark text-white border-secondary" />
+            <span asp-validation-for="ProfilePicture" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-danger w-100 py-2 fw-bold mt-3">Update Profile</button>
+    </form>
+</div>

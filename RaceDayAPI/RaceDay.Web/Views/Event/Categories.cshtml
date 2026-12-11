@@ -1,0 +1,52 @@
+﻿@model IEnumerable<RaceDay.Web.Models.CategoryViewModel>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<div class="container mt-4">
+    <h2>Manage Categories for Event</h2>
+
+    <form asp-action="AddCategory" asp-route-eventId="@ViewBag.EventId" method="post" class="mb-4 p-3 border rounded bg-light">
+        <input type="hidden" name="EventId" value="@ViewBag.EventId" />
+
+        <div class="mb-2">
+            <input type="text" name="Name" class="form-control" placeholder="Category Name (e.g., 10km Run)" required />
+        </div>
+        <div class="mb-2">
+            <input type="number" step="0.1" name="DistanceKm" class="form-control" placeholder="Distance (Km)" />
+        </div>
+        <div class="mb-2">
+            <input type="number" step="0.01" name="Price" class="form-control" placeholder="Price (R)" />
+        </div>
+        <div class="mb-2">
+            <input type="number" name="MaxParticipants" class="form-control" placeholder="Max Participants" />
+        </div>
+
+        <button type="submit" class="btn btn-danger mt-2">Add Category</button>
+        <a asp-action="ManageEvents" class="btn btn-secondary">Back to Events</a>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Category Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td>@category.Name</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="1" class="text-muted">No categories added yet.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

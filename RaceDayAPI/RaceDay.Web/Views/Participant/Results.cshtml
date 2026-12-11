@@ -1,0 +1,44 @@
+﻿@model IEnumerable<RaceDay.Web.Models.ParticipantResultViewModel>
+
+@{
+    ViewData["Title"] = "My Results";
+}
+
+<div class="container py-5 text-white">
+    <h2 class="mb-4">My Race Results</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover border-secondary">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Finish Time</th>
+                        <th>Position</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var result in Model)
+                    {
+                        <tr>
+                            <td>@result.EventName</td>
+                            <td>@result.EventDate.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@result.CategoryName</td>
+                            <td>@result.FinishTime</td>
+                            <td> @result.FinishingPosition of @result.TotalParticipants </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info bg-dark text-white border-secondary">
+            No race results recorded yet. Once events are completed and results are published, they will appear here!
+        </div>
+    }
+</div>

@@ -1,0 +1,74 @@
+﻿@model IEnumerable<RaceDay.Web.Models.EventModel>
+
+@{
+    ViewData["Title"] = "Browse Events";
+}
+
+<div class="container mt-4">
+    <h2 class="text-white mb-4">Upcoming Events</h2>
+
+    <!--This is for the search and filter form -->
+    <form method="get" class="row g-3 mb-4 mt-2">
+        <div class="col-md-5">
+            <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control" placeholder="Search by event name or location" />
+        </div>
+        <div class="col-md-4">
+            <select name="eventType" class="form-control">
+                <option value="">All Event Types</option>
+                <option value="Running" selected="@(ViewBag.EventType == "Running")">Running</option>
+                <option value="Swimming" selected="@(ViewBag.EventType == "Swimming")">Swimming</option>
+                <option value="Walking" selected="@(ViewBag.EventType == "Walking")">Walking</option>
+                <option value="Cycling" selected="@(ViewBag.EventType == "Cycling")">Cycling</option>
+                <option value="Trail Run" selected="@(ViewBag.EventType == "Trail Run")">Trail Run</option>
+                <option value="Marathon" selected="@(ViewBag.EventType == "Marathon")">Marathon</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </div>
+    </form>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="card bg-dark text-white shadow mb-4">
+                    @if (!string.IsNullOrEmpty(item.BannerImageUrl))
+                    {
+                        var apiBaseUrl = "https://localhost:44352";
+                        var cleanPath = item.BannerImageUrl.TrimStart('/');
+                        var imagePath = cleanPath.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                                        ? cleanPath
+                                        : $"{apiBaseUrl}/{cleanPath}";
+
+                        <img src="@imagePath" class="card-img-top" alt="Event Banner" style="height: 200px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <img src="/images/default-banner.jpg" class="card-img-top" alt="Default Banner" style="height: 200px; object-fit: cover;" />
+                    }
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-white">@item.Name</h5>
+                            <h6 class="card-subtitle mb-2 text-white-50">@item.Location - @item.EventDate.ToString("yyyy-MM-dd")</h6>
+                            <p class="card-text text-white">@item.Description</p>
+
+                            <div class="mt-auto">
+                            <span class="text-white">@item.EventType</span>
+                                <div>
+                                    <a asp-action="Details" asp-route-id="@item.EventId" class="btn btn-danger btn-sm w-100">View Details & Enrol</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-white">No upcoming events found. Stay tuned for new announcements</p>
+    }
+</div>

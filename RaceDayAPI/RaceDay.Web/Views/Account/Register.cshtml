@@ -1,0 +1,109 @@
+﻿@model RaceDay.Web.Models.RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    .auth-card {
+        background-color: rgba(17, 24, 39, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+        color: #ffffff;
+    }
+
+    .auth-title {
+        font-family: 'Russo One', sans-serif;
+        letter-spacing: 1px;
+        color: #ffffff;
+        text-transform: uppercase;
+    }
+
+        .auth-title span {
+            color: #ff3333;
+        }
+
+    .form-control, .form-select {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #ff3333;
+            color: white;
+            box-shadow: 0 0 10px rgba(204, 0, 0, 0.3);
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #f1f1f1;
+    }
+
+    .btn-auth-primary {
+        background-color: #cc0000;
+        border: none;
+        font-weight: 600;
+        transition: background-color 0.2s;
+    }
+
+        .btn-auth-primary:hover {
+            background-color: #990000;
+        }
+
+    a {
+        color: #ff3333;
+        text-decoration: none;
+    }
+
+        a:hover {
+            color: #ff6666;
+            text-decoration: underline;
+        }
+</style>
+
+<div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+    <div class="col-md-5">
+        <div class="auth-card p-4 p-md-5">
+            <h2 class="text-center auth-title mb-4">Create <span>Account</span></h2>
+
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="FullName">Full Name</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Email">Email Address</label>
+                    <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Password">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="At least 6 characters" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Role">Select Role</label>
+                    <select asp-for="Role" class="form-select">
+                        <option value="Participant" style="color: black;">Participant</option>
+                        <option value="Organiser" style="color: black;">Event Organiser</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-auth-primary text-white w-100 py-2 mt-2">Register</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="mb-0">Already have an account? <a asp-action="Login">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>

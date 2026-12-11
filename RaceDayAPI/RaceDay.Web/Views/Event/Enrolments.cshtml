@@ -1,0 +1,42 @@
+﻿@model IEnumerable<RaceDay.Web.Models.EnrolmentModel>
+
+@{
+    ViewData["Title"] = "Event Enrollments";
+}
+
+<div class="container mt-4">
+    <h2>Event Enrollments</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Participant Name</th>
+                <th>Email</th>
+                <th>Category</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ParticipantName</td>
+                        <td>@item.Email</td>
+                        <td>@item.CategoryName</td>
+                        <td>
+                            <span class="badge @(item.Status == "Confirmed" ? "bg-success" : "bg-warning")">
+                                @item.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="4" class="text-muted">No participants enrolled yet.</td></tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="ManageEvents" class="btn btn-secondary">Back to Events</a>
+</div>
